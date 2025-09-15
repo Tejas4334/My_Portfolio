@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Logout{% endblock %}
+{% block content %}
+<h2>Logged Out</h2>
+<p>You have successfully logged out.</p>
+<a href="{% url 'Portfolio:home' %}" class="btn btn-primary">Back to Home</a>
+{% endblock %}

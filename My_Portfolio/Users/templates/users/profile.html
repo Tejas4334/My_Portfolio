@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h2>{{ user.username }}'s Profile</h2>
+{% if user.profile.avatar %}
+  <img src="{{ user.profile.avatar.url }}" alt="Profile Picture" style="max-width:150px; border-radius:50%;">
+{% endif %}
+<p>Email: {{ user.email }}</p>
+<p>Bio: {{ user.profile.bio }}</p>
+
+<h3>My Projects</h3>
+<div class="project-grid">
+  {% for project in user.portfolios.all %}
+    <div class="card">
+      <h4>{{ project.title }}</h4>
+      <p>{{ project.description|truncatewords:15 }}</p>
+        <a href="{% url 'Portfolio:my_project_detail' project.pk %}">
+            {% if project.preview_img %}
+              <img src="{{ project.preview_img.url }}" alt="{{ project.title }}" style="max-width:100%; border-radius:8px; margin-bottom:1rem;">
+            {% else %}
+              <div style="height:140px; background:#222; border-radius:8px; margin-bottom:1rem;"></div>
+            {% endif %}
+        </a>
+      {% if project.github_link %}
+        <a href="{{ project.github_link }}" target="_blank" class="btn btn-ghost">View on GitHub</a>
+      {% endif %}
+
+    </div>
+  {% empty %}
+    <p>No projects yet. <a href="{% url 'Portfolio:add_project' %}">Add one</a></p>
+  {% endfor %}
+
+  <a href="{% url 'Users:edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+
+</div>
+{% endblock %}

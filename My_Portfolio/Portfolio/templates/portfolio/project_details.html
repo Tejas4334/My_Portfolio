@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+
+<h2>{{ project.title }}</h2>
+{% if project.preview_img %}
+  <img src="{{ project.preview_img.url }}" alt="{{ project.title }}" style="max-width:100%; border-radius:8px; margin-bottom:1rem;">
+{% else %}
+  <div style="height:140px; background:#222; border-radius:8px; margin-bottom:1rem;"></div>
+{% endif %}
+<p>{{ project.description }}</p>
+<p><strong>Tech:</strong> {{ project.technology }}</p>
+<p><strong>Created by:</strong> {{ project.created_by.username }}</p>
+
+{% if user.is_authenticated %}
+  <a href="{% url 'Portfolio:contact_creator' project.pk %}" class="btn btn-primary">Send Email</a>
+{% else %}
+  <p><a href="{% url 'Users:login' %}">Login</a> to contact the creator.</p>
+{% endif %}
+{% endblock %}

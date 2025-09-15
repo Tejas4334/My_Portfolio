@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My Projects{% endblock %}
+{% block content %}
+<h2>My Projects</h2>
+<div class="project-grid">
+  {% for project in projects %}
+    <div class="card">
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.description|truncatewords:20 }}</p>
+      <a href="{% url 'Portfolio:my_project_detail' project.pk %}">
+          {% if project.preview_img %}
+            <img src="{{ project.preview_img.url }}" alt="{{ project.title }}" style="max-width:100%; border-radius:8px; margin-bottom:1rem;">
+          {% else %}
+            <div style="height:140px; background:#222; border-radius:8px; margin-bottom:1rem;"></div>
+          {% endif %}
+      </a>
+        {% if project.github_link %}
+        <a href="{{ project.github_link }}" target="_blank" class="btn btn-ghost">View on GitHub</a>
+        {% endif %}
+    </div>
+  {% empty %}
+    <p>You haven’t uploaded any projects yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Explore Projects</h2>
+<div class="project-grid">
+  {% if user.is_authenticated %}
+    {% for project in projects %}
+      <div class="card">
+        <a href="{% url 'Portfolio:project_detail' project.pk %}">
+          <h3>{{ project.title }}</h3>
+          {% if project.preview_img %}
+            <img src="{{ project.preview_img.url }}" alt="{{ project.title }}" style="max-width:100%; border-radius:8px; margin-bottom:1rem;">
+          {% else %}
+            <div style="height:140px; background:#222; border-radius:8px; margin-bottom:1rem;"></div>
+          {% endif %}
+        </a>
+        <p>{{ project.description|truncatewords:20 }}</p>
+        <div class="meta">
+          {{ project.technology }} • Created by <strong>{{ project.created_by.username }}</strong>
+        </div>
+        {% if project.github_link %}
+          <a href="{{ project.github_link }}" target="_blank" class="btn btn-ghost">View on GitHub</a>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p>No projects yet. <a href="{% url 'Portfolio:add_project' %}">Add one</a></p>
+    {% endfor %}
+  {% else %}
+      <p>Please Login/SignUp to see the projects</p>
+  {% endif %}
+
+</div>
+{% endblock %}
