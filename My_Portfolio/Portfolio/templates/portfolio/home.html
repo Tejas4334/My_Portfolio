@@ -1,7 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
 {% block content %}
-<h2>Explore Projects</h2>
+
+<div style="display: inline; max-width: 100%">
+<h2 style="display: inline; max-width: 100%">Explore Projects</h2>
+<form action="{% url 'Portfolio:home' %}" method="get" style="display: inline; align-items: left;">
+  <input type="text" name="q" placeholder="Search..." style="display: inline; padding: 4px 8px; border-radius: 4px 0 0 4px; border: 1px solid #ccc; height: 28px;">
+  <button type="submit" class="btn btn-primary" style="display: inline; padding: 4px 12px; border-radius: 0 4px 4px 0; border: 1px solid #ccc; border-left: none; height: 28px; cursor: pointer;">
+              Go
+  </button>
+</form>
+</div>
 <div class="project-grid">
   {% if user.is_authenticated %}
     {% for project in projects %}
@@ -23,7 +32,8 @@
         {% endif %}
       </div>
     {% empty %}
-      <p>No projects yet. <a href="{% url 'Portfolio:add_project' %}">Add one</a></p>
+      <p>No projects yet. <br>
+        <a href="{% url 'Portfolio:add_project' %}" class="nav-link-btn">Add one</a></p>
     {% endfor %}
   {% else %}
       <p>Please Login/SignUp to see the projects</p>

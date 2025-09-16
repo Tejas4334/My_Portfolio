@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.shortcuts import render,redirect,get_object_or_404
 from .models import Portfolio
 from .forms import ProjectForm
@@ -10,7 +11,15 @@ from django.core.mail import send_mail
 # Create your views here.
 
 def home(request):
-    projects = Portfolio.objects.all(). order_by('uploaded_on')
+    query = request.GET.get('q')
+    if query:
+        projects = Portfolio.objects.filter(
+            Q(title__icontains=query) |
+            Q(description__icontains=query)|
+            Q(created_by__username__icontains=query)
+        ).order_by('-uploaded_on')
+    else:
+        projects = Portfolio.objects.all(). order_by('-uploaded_on')
     return render(request, 'portfolio/home.html', {'projects': projects})
 
 @login_required
